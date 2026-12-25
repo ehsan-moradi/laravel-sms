@@ -144,3 +144,52 @@ methods:
     Ghasedak::accountInfo();
 
     Ghasedak::status($id, $type);
+
+# farazsms
+
+`.env` file.
+
+    FARAZSMS_API_KEY=api_key
+    FARAZSMS_LINE_NUMBER=line_number
+
+Official API docs: [https://docs.farazsms.com](https://docs.farazsms.com)
+
+Website: [https://farazsms.com](https://farazsms.com)
+
+example:
+
+    use EhsanMoradi\LaravelSms\Facade\Farazsms;
+
+    $response = Farazsms::simple('test message', '09120000000');
+
+    $response->object();
+
+methods:
+
+    use EhsanMoradi\LaravelSms\Facade\Farazsms;
+
+    Farazsms::simple($text, $recipients, $lineNumber, $numberFormat, $schedule);
+
+    Farazsms::pattern($code, $recipient, $attributes, $lineNumber, $numberFormat);
+
+    Farazsms::balance();
+
+### simple
+
+    use EhsanMoradi\LaravelSms\Facade\Farazsms;
+
+    $response = Farazsms::simple('test message', '09120000000');
+    or
+    $response = Farazsms::simple('test message', ['09120000000', '09120000002']);
+
+### pattern
+
+    use EhsanMoradi\LaravelSms\Facade\Farazsms;
+
+    $response = Farazsms::pattern('pattern-code', '09120000000', ['var1' => '1']);
+
+### balance
+
+    use EhsanMoradi\LaravelSms\Facade\Farazsms;
+
+    $response = Farazsms::balance();
